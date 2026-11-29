@@ -21,6 +21,7 @@ mode    = aggressive
 enabled = true
 mode    = aggressive
 logpath = %(nginx_access_log)s
+bantime = -1
 
 [nginx-limit-req]
 enabled = true
@@ -41,9 +42,3 @@ logpath  = %(nginx_access_log)s
 [nginx-redirected]
 enabled  = false
 logpath  = %(nginx_access_log)s
-
-[nginx-http-auth]
-enabled = true
-mode    = aggressive
-bantime = -1
-logpath = %(nginx_access_log)s
