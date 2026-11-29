@@ -14,4 +14,4 @@ on-startup:
 	- $(MAKE) podman-create-network
 	- $(MAKE) certbot-renew
 	- $(MAKE) stop
-	- $(MAKE) restart-containers
+	- $(MAKE) restart
