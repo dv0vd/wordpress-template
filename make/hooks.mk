@@ -14,4 +14,5 @@ on-startup:
 	- $(MAKE) podman-create-network
 	- $(MAKE) certbot-renew
 	- $(MAKE) stop
+	- $(MAKE) email-backup-to-storage-vps
 	- $(MAKE) restart

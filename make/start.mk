@@ -38,7 +38,7 @@ start-db:
 start-nginx:
 	- bash -c "set -a; . .env; set +a; envsubst '\$$BASE_URL' < ./deployment/configs/nginx/nginx_env.conf > ./deployment/configs/nginx/nginx.conf"
 	- bash -c "set -a; . .env; set +a; if [ -n \"\$$OLD_BASE_URL\" ]; then envsubst '\$$BASE_URL \$$OLD_BASE_URL' < ./deployment/configs/nginx/old-site-redirect_env.conf > ./deployment/configs/nginx/old-site-redirect.conf; else printf '' > ./deployment/configs/nginx/old-site-redirect.conf; fi"
-	- bash -c "set -a; . .env; set +a; if [ \"\$$EA_ENABLE\" = \"true\" ]; then envsubst '\$$EA_URL \$$BASE_URL' < ./deployment/configs/nginx/easyappointments_env.conf > ./deployment/configs/nginx/easyappointments.conf; else printf '' > ./deployment/configs/nginx/easyappointments.conf; fi"
+	- bash -c "set -a; . .env; set +a; if [ \"\$$EA_ENABLED\" = \"true\" ]; then envsubst '\$$EA_URL \$$BASE_URL' < ./deployment/configs/nginx/easyappointments_env.conf > ./deployment/configs/nginx/easyappointments.conf; else printf '' > ./deployment/configs/nginx/easyappointments.conf; fi"
 	-@ rm ./deployment/data/nginx/logs/access.log
 	-@ rm ./deployment/data/nginx/logs/error.log
 	- podman run \
@@ -82,7 +82,7 @@ start-nginx-certbot:
 
 start-nginx-local:
 	- bash -c "set -a; . .env; set +a; envsubst '\$$BASE_URL' < ./deployment/configs/nginx/local_env.conf > ./deployment/configs/nginx/nginx.conf"
-	- bash -c "set -a; . .env; set +a; if [ \"\$$EA_ENABLE\" = \"true\" ]; then envsubst '\$$EA_URL \$$BASE_URL' < ./deployment/configs/nginx/easyappointments_local_env.conf > ./deployment/configs/nginx/easyappointments.conf; else printf '' > ./deployment/configs/nginx/easyappointments.conf; fi"
+	- bash -c "set -a; . .env; set +a; if [ \"\$$EA_ENABLED\" = \"true\" ]; then envsubst '\$$EA_URL \$$BASE_URL' < ./deployment/configs/nginx/easyappointments_local_env.conf > ./deployment/configs/nginx/easyappointments.conf; else printf '' > ./deployment/configs/nginx/easyappointments.conf; fi"
 	-@ rm ./deployment/data/nginx/logs/access.log
 	-@ rm ./deployment/data/nginx/logs/error.log
 	- podman run \
