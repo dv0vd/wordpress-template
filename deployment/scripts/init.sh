@@ -135,6 +135,7 @@ load_env
 set_timezone
 install_packages
 configure_git
+configure_dns
 configure_ssh
 configure_podman
 if [ "$BACKUP_ENABLED" = "true" ]; then
