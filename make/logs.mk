@@ -33,3 +33,6 @@ logs-easyappointments:
 
 logs-easyappointments-db:
 	podman logs -f easyappointments-db
+
+logs-email:
+	podman logs -f email

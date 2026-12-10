@@ -42,3 +42,13 @@ logpath  = %(nginx_access_log)s
 [nginx-redirected]
 enabled  = false
 logpath  = %(nginx_access_log)s
+
+[postfix]
+enabled  = $EMAIL_ENABLED
+filter   = postfix
+logpath  = /root/dv0vd/deployment/data/email/logs/mail.log
+
+[dovecot]
+enabled  = $EMAIL_ENABLED
+filter   = dovecot
+logpath  = /root/dv0vd/deployment/data/email/logs/mail.log

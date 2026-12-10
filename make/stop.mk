@@ -21,3 +21,7 @@ stop-easyappointments:
 stop-easyappointments-db:
 	- podman stop easyappointments-db
 	- podman rm easyappointments-db
+
+stop-email:
+	- podman stop email
+	- podman rm email

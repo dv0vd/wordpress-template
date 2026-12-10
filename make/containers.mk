@@ -5,6 +5,10 @@ start:
 ifeq ($(BACKUP_ENABLED),true)
 	- $(MAKE) easyappointments-backup-db
 	- $(MAKE) easyappointments-backup-to-storage-vps
+	- $(MAKE) email-backup-to-storage-vps
+endif
+ifeq ($(EMAIL_ENABLED),true)
+	- $(MAKE) start-email
 endif
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) start-easyappointments-db
@@ -27,4 +31,7 @@ stop:
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) stop-easyappointments
 	- $(MAKE) stop-easyappointments-db
+endif
+ifeq ($(EMAIL_ENABLED),true)
+	- $(MAKE) stop-email
 endif

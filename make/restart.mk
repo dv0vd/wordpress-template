@@ -22,3 +22,5 @@ restart-fail2ban:
 restart-easyappointments: stop-easyappointments start-easyappointments
 
 restart-easyappointments-db: stop-easyappointments-db start-easyappointments-db
+
+restart-email: stop-email start-email

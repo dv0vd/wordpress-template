@@ -35,7 +35,7 @@ email-change-password:
 		setup email update ${username}@${BASE_URL}
 
 email-backup-to-storage-vps:
-	- rclone sync -v '/root/wordpress/deployment/data/email' 'wordpress-backup-${APP_NAME}:/${RCLONE_PATH_EASYAPPOINTMENTS}'
+	- rclone sync -v '/root/wordpress/deployment/data/email' 'wordpress-backup-${APP_NAME}:/${RCLONE_PATH_EMAIL}'
 
 email-restore-from-storage-vps:
 	- rclone sync -v 'wordpress-backup-${APP_NAME}:/${RCLONE_PATH_EASYAPPOINTMENTS}' '/root/wordpress/deployment/restore/email'
