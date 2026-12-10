@@ -24,3 +24,14 @@ Requires `BACKUP_ENABLED=true` and a running `easyappointments-db` container. Du
 3) `make easyappointments-backup-to-storage-vps` — sync local dumps to the storage VPS (`wordpress-backup-<app-name>` rclone remote).
 4) `make easyappointments-restore-from-storage-vps` — download dumps from the storage VPS to `./deployment/restore/easyappointments` (nothing is loaded into the database).
 
+## Email server (optional)
+Self-hosted email server based on docker-mailserver (Postfix + Dovecot), disabled by default. Set `EMAIL_ENABLED=true` in `.env` to create and start it. During initialization DKIM keys are generated and the `postmaster` mailbox is created.
+1) `make email-init` — generate DKIM keys for the `<BASE_URL>` domain.
+2) `make email-create-user username=<name>` — create the `<name>@<BASE_URL>` mailbox.
+3) `make email-delete-user username=<name>` — delete the `<name>@<BASE_URL>` mailbox.
+4) `make email-list-users` — list all mailboxes.
+5) `make email-change-password username=<name>` — change the mailbox password.
+6) `make email-get-user-quota username=<name>` — show the mailbox quota usage.
+7) `make email-backup-to-storage-vps` — sync `./deployment/data/email` to the storage VPS (requires `BACKUP_ENABLED=true`, `wordpress-backup-<app-name>` rclone remote, path `RCLONE_PATH_EMAIL`).
+8) `make email-restore-from-storage-vps` — download email data from the storage VPS to `./deployment/restore/email` (nothing is loaded into the server).
+

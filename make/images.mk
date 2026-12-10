@@ -15,6 +15,9 @@ endif
 	podman save docker.io/nginx:1.31.9 > ./deployment/images/nginx.tar
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
 ifeq ($(EA_ENABLED),true)
+	podman save docker.io/alextselegidis/easyappointments:1.6.0 > ./deployment/images/easyappointments.tar
+endif
+ifeq ($(EMAIL_ENABLED),true)
 	podman save ghcr.io/docker-mailserver/docker-mailserver:15.1.0 > ./deployment/images/docker-mailserver.tar
 endif
 
