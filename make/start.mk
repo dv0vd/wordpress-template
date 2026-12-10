@@ -9,7 +9,7 @@ start-wordpress:
 	-e WORDPRESS_DB_USER=${DB_USER} \
 	-e WORDPRESS_DB_PASSWORD=${DB_PASSWORD} \
 	-e WORDPRESS_DB_NAME=${DB_NAME} \
-	-e WORDPRESS_TABLE_PREFIX="${APP_NAME}_" \
+	-e WORDPRESS_TABLE_PREFIX="$(subst -,_,${APP_NAME})_" \
 	--network podman_network \
 	--restart unless-stopped \
 	--memory=${WORDPRESS_MEMORY} \
