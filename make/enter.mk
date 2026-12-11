@@ -12,3 +12,6 @@ enter-easyappointments:
 
 enter-easyappointments-db:
 	podman exec -it easyappointments-db bash
+
+enter-email:
+	podman exec -it email bash

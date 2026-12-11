@@ -6,10 +6,17 @@ set -e # stop script on any error
 configure_dns() {
   log "Configuring DNS..."
   rm -f /etc/resolv.conf
-  echo "nameserver 77.88.8.8" > /etc/resolv.conf
+  echo "nameserver $DNS" > /etc/resolv.conf
   echo "nameserver 1.1.1.1" >> /etc/resolv.conf
   echo "nameserver 8.8.8.8" >> /etc/resolv.conf
   log "DNS successfully configured"
+}
+
+configure_email() {
+  log "Configuring Email server..."
+  make -C /root/wordpress email-init
+  make -C /root/wordpress email-create-user username=postmaster
+  log "Email server successfully configured"
 }
 
 configure_git() {
@@ -128,12 +135,14 @@ load_env
 set_timezone
 install_packages
 configure_git
+configure_dns
 configure_ssh
 configure_podman
 if [ "$BACKUP_ENABLED" = "true" ]; then
   configure_rclone
-else
-  log "Backup is disabled. Skipping rclone configuration"
+fi
+if [ "$EMAIL_ENABLED" = "true" ]; then
+  configure_email
 fi
 configure_nginx
 finish

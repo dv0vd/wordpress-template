@@ -2,7 +2,7 @@ certbot-issue:
 	- $(MAKE) start-nginx-certbot
 	- $(MAKE) certbot-issue-website
 	- $(MAKE) certbot-issue-old-website
-ifeq ($(EA_ENABLE),true)
+ifeq ($(EA_ENABLED),true)
 	- $(MAKE) certbot-issue-easyappointments
 endif
 	- $(MAKE) stop-nginx
