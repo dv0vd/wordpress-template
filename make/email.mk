@@ -39,3 +39,6 @@ email-backup-to-storage-vps:
 
 email-restore-from-storage-vps:
 	- rclone sync -v 'wordpress-backup-${APP_NAME}:/${RCLONE_PATH_EASYAPPOINTMENTS}' '/root/wordpress/deployment/restore/email'
+
+email-get-dkim:
+	- cat ./deployment/data/email/configs/opendkim/keys/${BASE_URL}/mail.txt
