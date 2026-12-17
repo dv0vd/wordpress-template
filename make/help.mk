@@ -94,3 +94,4 @@ help:
 	$(call print-help,email-list-users,list email users)
 	$(call print-help,email-backup-to-storage-vps,back up email data to storage VPS)
 	$(call print-help,email-restore-from-storage-vps,download email data from storage VPS)
+	$(call print-help,email-get-dkim,get DKIM key)
