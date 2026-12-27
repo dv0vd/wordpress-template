@@ -169,6 +169,7 @@ start-email:
 		-e ENABLE_CLAMAV=0 \
 		-e ENABLE_FAIL2BAN=0 \
 		-e SSL_TYPE=letsencrypt \
+		-e SSL_DOMAIN=mail.${BASE_URL} \
 		-e SPOOF_PROTECTION=1 \
 		-e POSTMASTER_ADDRESS=postmaster@${BASE_URL} \
 		-e ENABLE_UPDATE_CHECK=0 \

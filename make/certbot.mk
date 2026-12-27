@@ -2,6 +2,9 @@ certbot-issue:
 	- $(MAKE) start-nginx-certbot
 	- $(MAKE) certbot-issue-website
 	- $(MAKE) certbot-issue-old-website
+ifeq ($(EMAIL_ENABLED),true)
+	- $(MAKE) certbot-issue-email
+endif
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) certbot-issue-easyappointments
 endif
@@ -20,6 +23,22 @@ certbot-issue-website:
 		--webroot-path=/app/acme \
 		-d ${BASE_URL} \
 		-d www.${BASE_URL} \
+		--email postmaster@${BASE_URL} \
+		--agree-tos \
+		--no-eff-email
+
+certbot-issue-email:
+	- podman rm certbot
+	podman run \
+		--rm \
+		--name certbot \
+		--network podman_network \
+		-v ./deployment/data/letsencrypt/data:/etc/letsencrypt \
+		-v ./deployment/data/letsencrypt/acme:/app/acme \
+		docker.io/certbot/certbot:v5.10.0 certonly \
+		--webroot \
+		--webroot-path=/app/acme \
+		-d mail.${BASE_URL} \
 		--email postmaster@${BASE_URL} \
 		--agree-tos \
 		--no-eff-email
