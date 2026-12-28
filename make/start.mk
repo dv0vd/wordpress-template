@@ -15,7 +15,7 @@ start-wordpress:
 	--memory=${WORDPRESS_MEMORY} \
 	--cpus=${WORDPRESS_CPUS} \
 	--cgroup-parent=/podman-group.slice \
-	docker.io/wordpress:7.1.5-php8.5-fpm
+	dv0vd-wordpress:1.0.0
 
 start-db:
 	- mkdir -p ./deployment/data/mariadb/data

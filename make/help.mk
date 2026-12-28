@@ -53,6 +53,7 @@ help:
 	$(call print-help,fail2ban-configure,configure fail2ban)
 	$(call print-help,fail2ban-status,get fail2ban jails status)
 	$(call print-help,fail2ban-unban-all,unban all IPs in fail2ban)
+	$(call print-help,podman-build-images,build podman images)
 	$(call print-help,podman-pull-images,pull and save podman images to local copy)
 	$(call print-help,podman-load-images,load podman images from local copy)
 	$(call print-help,podman-cleanup,clean all podman resources)
