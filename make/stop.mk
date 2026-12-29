@@ -29,3 +29,7 @@ stop-email:
 stop-redis:
 	- podman stop redis
 	- podman rm redis
+
+stop-memcached:
+	- podman stop memcached
+	- podman rm memcached

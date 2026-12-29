@@ -18,3 +18,6 @@ enter-email:
 
 enter-redis:
 	podman exec -it redis bash
+
+enter-memcached:
+	podman exec -it memcached bash

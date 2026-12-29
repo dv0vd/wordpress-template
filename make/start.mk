@@ -211,3 +211,14 @@ start-redis:
 		--cpus=${REDIS_CPUS} \
 		--cgroup-parent=/podman-group.slice \
 		docker.io/redis:8.6.10-alpine
+
+start-memcached:
+	- podman run \
+		-d \
+		--name memcached \
+		--network podman_network \
+		--restart unless-stopped \
+		--memory=${MEMCACHED_MEMORY} \
+		--cpus=${MEMCACHED_CPUS} \
+		--cgroup-parent=/podman-group.slice \
+		docker.io/memcached:1.6.47
