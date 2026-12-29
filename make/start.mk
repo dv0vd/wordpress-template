@@ -18,7 +18,7 @@ start-wordpress:
 	--memory=${WORDPRESS_MEMORY} \
 	--cpus=${WORDPRESS_CPUS} \
 	--cgroup-parent=/podman-group.slice \
-	dv0vd-wordpress:1.0.0
+	dv0vd-wordpress:latest
 
 start-db:
 	- mkdir -p ./deployment/data/mariadb/data
