@@ -1,5 +1,6 @@
 start:
 	- $(MAKE) start-db
+	- $(MAKE) start-pihole
 	- $(MAKE) start-memcached
 	- $(MAKE) start-wordpress
 	- $(MAKE) start-nginx
@@ -29,6 +30,7 @@ stop:
 	- $(MAKE) stop-nginx
 	- $(MAKE) stop-wordpress
 	- $(MAKE) stop-memcached
+	- $(MAKE) stop-pihole
 	- $(MAKE) stop-db
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) stop-easyappointments
