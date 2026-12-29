@@ -26,3 +26,5 @@ restart-easyappointments-db: stop-easyappointments-db start-easyappointments-db
 restart-email: stop-email start-email
 
 restart-redis: stop-redis start-redis
+
+restart-litespeed: stop-litespeed start-litespeed

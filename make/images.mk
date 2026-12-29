@@ -9,6 +9,7 @@ podman-pull-images:
 	podman pull docker.io/nginx:1.31.9
 	podman pull docker.io/certbot/certbot:v5.10.0
 	podman pull docker.io/redis:8.6.10-alpine
+	podman pull docker.io/litespeedtech/litespeed:6.3.7-lsphp85
 ifeq ($(EA_ENABLED),true)
 	podman pull docker.io/alextselegidis/easyappointments:1.6.0
 endif
@@ -23,6 +24,7 @@ endif
 	podman save docker.io/nginx:1.31.9 > ./deployment/images/nginx.tar
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
 	podman save docker.io/redis:8.6.10-alpine > ./deployment/images/redis.tar
+	podman save docker.io/litespeedtech/litespeed:6.3.7-lsphp85 > ./deployment/images/litespeed.tar
 ifeq ($(EA_ENABLED),true)
 	podman save docker.io/alextselegidis/easyappointments:1.6.0 > ./deployment/images/easyappointments.tar
 endif
@@ -36,6 +38,7 @@ podman-load-images:
 	podman load < ./deployment/images/nginx.tar
 	podman load < ./deployment/images/certbot.tar
 	podman load < ./deployment/images/redis.tar
+	podman load < ./deployment/images/litespeed.tar
 ifeq ($(EA_ENABLED),true)
 	podman load < ./deployment/images/easyappointments.tar
 endif

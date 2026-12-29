@@ -39,3 +39,6 @@ logs-email:
 
 logs-redis:
 	podman logs -f redis
+
+logs-litespeed:
+	podman logs -f litespeed
