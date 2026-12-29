@@ -5,6 +5,7 @@ start-wordpress:
 	--name wordpress \
 	-v ./src/:/var/www/html \
 	-v ./deployment/configs/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro \
+	-v ./deployment/configs/php/opcache.ini:/usr/local/etc/php/conf.d/opcache.ini:ro \
 	-e WORDPRESS_DB_HOST=${DB_HOST} \
 	-e WORDPRESS_DB_USER=${DB_USER} \
 	-e WORDPRESS_DB_PASSWORD=${DB_PASSWORD} \
