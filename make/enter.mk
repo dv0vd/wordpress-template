@@ -21,3 +21,6 @@ enter-redis:
 
 enter-memcached:
 	podman exec -it memcached bash
+
+enter-pihole:
+	podman exec -it pihole bash

@@ -28,3 +28,5 @@ restart-email: stop-email start-email
 restart-redis: stop-redis start-redis
 
 restart-memcached: stop-memcached start-memcached
+
+restart-pihole: stop-pihole start-pihole

@@ -11,6 +11,7 @@ podman-pull-images:
 	podman pull docker.io/certbot/certbot:v5.10.0
 	podman pull docker.io/redis:8.6.10-alpine
 	podman pull docker.io/memcached:1.6.47
+	podman pull docker.io/pihole/pihole:2026.12.0
 ifeq ($(EA_ENABLED),true)
 	podman pull docker.io/alextselegidis/easyappointments:1.6.0
 endif
@@ -26,6 +27,7 @@ endif
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
 	podman save docker.io/redis:8.6.10-alpine > ./deployment/images/redis.tar
 	podman save docker.io/memcached:1.6.47 > ./deployment/images/memcached.tar
+	podman save docker.io/pihole/pihole:2026.12.0 > ./deployment/images/pihole.tar
 ifeq ($(EA_ENABLED),true)
 	podman save docker.io/alextselegidis/easyappointments:1.6.0 > ./deployment/images/easyappointments.tar
 endif
@@ -40,6 +42,7 @@ podman-load-images:
 	podman load < ./deployment/images/certbot.tar
 	podman load < ./deployment/images/redis.tar
 	podman load < ./deployment/images/memcached.tar
+	podman load < ./deployment/images/pihole.tar
 ifeq ($(EA_ENABLED),true)
 	podman load < ./deployment/images/easyappointments.tar
 endif

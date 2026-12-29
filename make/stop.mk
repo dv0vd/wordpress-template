@@ -33,3 +33,7 @@ stop-redis:
 stop-memcached:
 	- podman stop memcached
 	- podman rm memcached
+
+stop-pihole:
+	- podman stop pihole
+	- podman rm pihole

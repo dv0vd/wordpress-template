@@ -42,3 +42,6 @@ logs-redis:
 
 logs-memcached:
 	podman logs -f memcached
+
+logs-pihole:
+	podman logs -f pihole

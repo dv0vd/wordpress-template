@@ -1,24 +1,28 @@
 start-wordpress:
 	- chmod a+rwX ./src
 	- podman run \
-	-d \
-	--name wordpress \
-	-v ./src/:/var/www/html \
-	-v ./deployment/configs/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro \
-	-v ./deployment/configs/php/opcache.ini:/usr/local/etc/php/conf.d/opcache.ini:ro \
-	-e WORDPRESS_DB_HOST=${DB_HOST} \
-	-e WORDPRESS_DB_USER=${DB_USER} \
-	-e WORDPRESS_DB_PASSWORD=${DB_PASSWORD} \
-	-e WORDPRESS_DB_NAME=${DB_NAME} \
-	-e WORDPRESS_TABLE_PREFIX="$(subst -,_,${APP_NAME})_" \
-	-e WP_REDIS_HOST=redis \
-	-e WP_REDIS_PREFIX="$(subst -,_,${APP_NAME})_" \
-	--network podman_network \
-	--restart unless-stopped \
-	--memory=${WORDPRESS_MEMORY} \
-	--cpus=${WORDPRESS_CPUS} \
-	--cgroup-parent=/podman-group.slice \
-	dv0vd-wordpress:latest
+		-d \
+		--name wordpress \
+		-v ./src/:/var/www/html \
+		-v ./deployment/configs/php/uploads.ini:/usr/local/etc/php/conf.d/uploads.ini:ro \
+		-v ./deployment/configs/php/opcache.ini:/usr/local/etc/php/conf.d/opcache.ini:ro \
+		-e WORDPRESS_DB_HOST=${DB_HOST} \
+		-e WORDPRESS_DB_USER=${DB_USER} \
+		-e WORDPRESS_DB_PASSWORD=${DB_PASSWORD} \
+		-e WORDPRESS_DB_NAME=${DB_NAME} \
+		-e WORDPRESS_TABLE_PREFIX="$(subst -,_,${APP_NAME})_" \
+		-e WP_REDIS_HOST=redis \
+		-e WP_REDIS_PREFIX="$(subst -,_,${APP_NAME})_" \
+		--network podman_network \
+		--dns 10.0.2.1 \
+		--dns 1.1.1.1 \
+		--dns 8.8.8.8 \
+		--restart unless-stopped \
+		--memory=${WORDPRESS_MEMORY} \
+		--cpus=${WORDPRESS_CPUS} \
+		--cgroup-parent=/podman-group.slice \
+		dv0vd-wordpress:latest
+	- podman network connect pihole_network wordpress
 
 start-db:
 	- mkdir -p ./deployment/data/mariadb/data
@@ -45,24 +49,28 @@ start-nginx:
 	-@ rm ./deployment/data/nginx/logs/access.log
 	-@ rm ./deployment/data/nginx/logs/error.log
 	- podman run \
-	-d \
-	--name nginx \
-	--network podman_network \
-	-v ./deployment/configs/nginx/nginx.conf:/etc/nginx/nginx.conf:ro \
-	-v ./deployment/configs/nginx/old-site-redirect.conf:/etc/nginx/conf.d/old-site-redirect.conf:ro \
-	-v ./deployment/configs/nginx/easyappointments.conf:/etc/nginx/conf.d/easyappointments.conf:ro \
-	-v ./deployment/configs/nginx/.htpasswd:/etc/nginx/.htpasswd:ro \
-	-v ./deployment/data/nginx/logs:/var/log/nginx \
-	-v ./deployment/data/letsencrypt/acme:/app/letsencrypt/acme:ro \
-	-v ./deployment/data/letsencrypt/data:/app/letsencrypt/certificates:ro \
-	-v ./src/:/var/www/html \
-	-p 80:80 \
-	-p 443:443 \
-	--restart unless-stopped \
-	--memory=${NGINX_MEMORY} \
-	--cpus=${NGINX_CPUS} \
-	--cgroup-parent=/podman-group.slice \
-	docker.io/nginx:1.31.9
+		-d \
+		--name nginx \
+		--network podman_network \
+		--dns 10.0.2.1 \
+		--dns 1.1.1.1 \
+		--dns 8.8.8.8 \
+		-v ./deployment/configs/nginx/nginx.conf:/etc/nginx/nginx.conf:ro \
+		-v ./deployment/configs/nginx/old-site-redirect.conf:/etc/nginx/conf.d/old-site-redirect.conf:ro \
+		-v ./deployment/configs/nginx/easyappointments.conf:/etc/nginx/conf.d/easyappointments.conf:ro \
+		-v ./deployment/configs/nginx/.htpasswd:/etc/nginx/.htpasswd:ro \
+		-v ./deployment/data/nginx/logs:/var/log/nginx \
+		-v ./deployment/data/letsencrypt/acme:/app/letsencrypt/acme:ro \
+		-v ./deployment/data/letsencrypt/data:/app/letsencrypt/certificates:ro \
+		-v ./src/:/var/www/html \
+		-p 80:80 \
+		-p 443:443 \
+		--restart unless-stopped \
+		--memory=${NGINX_MEMORY} \
+		--cpus=${NGINX_CPUS} \
+		--cgroup-parent=/podman-group.slice \
+		docker.io/nginx:1.31.9
+	- podman network connect pihole_network nginx
 
 start-nginx-certbot:
 	- bash -c "set -a; . .env; set +a; envsubst '\$$BASE_URL' < ./deployment/configs/nginx/certbot_env.conf > ./deployment/configs/nginx/nginx.conf"
@@ -110,34 +118,38 @@ start-fail2ban:
 start-easyappointments:
 	- chmod -R a+rwX ./deployment/data/easyappointments/data
 	- podman run \
-	-d \
-	--name easyappointments \
-	-v ./deployment/data/easyappointments/data:/var/www/html/storage \
-	-v ./deployment/configs/easyappointments/remoteip.conf:/etc/apache2/conf-enabled/zz-easyappointments-remoteip.conf:ro \
-	-v ./deployment/configs/easyappointments/security_headers.php:/var/www/html/application/hooks/security_headers.php:ro \
-	-e BASE_URL=https://${EA_URL}.${BASE_URL} \
-	-e DB_HOST=easyappointments-db \
-	-e DB_NAME=${EA_DB_NAME} \
-	-e DB_USERNAME=${EA_DB_USER} \
-	-e DB_PASSWORD=${EA_DB_PASSWORD} \
-	-e MAIL_PROTOCOL=smtp \
-	-e MAIL_SMTP_DEBUG=0 \
-	-e MAIL_SMTP_AUTH=1 \
-	-e MAIL_SMTP_CRYPTO=${SMTP_CRYPTO} \
-	-e MAIL_SMTP_HOST=${SMTP_HOST} \
-	-e MAIL_SMTP_USER=${SMTP_USER} \
-	-e MAIL_SMTP_PASS=${SMTP_PASS} \
-	-e MAIL_SMTP_PORT=${SMTP_PORT} \
-	-e MAIL_FROM_NAME=${SMTP_FROM_NAME} \
-	-e MAIL_FROM_ADDRESS=${SMTP_FROM_ADDRESS} \
-	-e MAIL_REPLY_TO_ADDRESS=${SMTP_FROM_ADDRESS} \
-	-p 127.0.0.1:${EA_HOST_PORT}:80 \
-	--network podman_network \
-	--restart unless-stopped \
-	--memory=${EA_MEMORY} \
-	--cpus=${EA_CPUS} \
-	--cgroup-parent=/podman-group.slice \
-	docker.io/alextselegidis/easyappointments:1.6.0
+		-d \
+		--name easyappointments \
+		-v ./deployment/data/easyappointments/data:/var/www/html/storage \
+		-v ./deployment/configs/easyappointments/remoteip.conf:/etc/apache2/conf-enabled/zz-easyappointments-remoteip.conf:ro \
+		-v ./deployment/configs/easyappointments/security_headers.php:/var/www/html/application/hooks/security_headers.php:ro \
+		-e BASE_URL=https://${EA_URL}.${BASE_URL} \
+		-e DB_HOST=easyappointments-db \
+		-e DB_NAME=${EA_DB_NAME} \
+		-e DB_USERNAME=${EA_DB_USER} \
+		-e DB_PASSWORD=${EA_DB_PASSWORD} \
+		-e MAIL_PROTOCOL=smtp \
+		-e MAIL_SMTP_DEBUG=0 \
+		-e MAIL_SMTP_AUTH=1 \
+		-e MAIL_SMTP_CRYPTO=${SMTP_CRYPTO} \
+		-e MAIL_SMTP_HOST=${SMTP_HOST} \
+		-e MAIL_SMTP_USER=${SMTP_USER} \
+		-e MAIL_SMTP_PASS=${SMTP_PASS} \
+		-e MAIL_SMTP_PORT=${SMTP_PORT} \
+		-e MAIL_FROM_NAME=${SMTP_FROM_NAME} \
+		-e MAIL_FROM_ADDRESS=${SMTP_FROM_ADDRESS} \
+		-e MAIL_REPLY_TO_ADDRESS=${SMTP_FROM_ADDRESS} \
+		-p 127.0.0.1:${EA_HOST_PORT}:80 \
+		--network podman_network \
+		--dns 10.0.2.1 \
+		--dns 1.1.1.1 \
+		--dns 8.8.8.8 \
+		--restart unless-stopped \
+		--memory=${EA_MEMORY} \
+		--cpus=${EA_CPUS} \
+		--cgroup-parent=/podman-group.slice \
+		docker.io/alextselegidis/easyappointments:1.6.0
+	- podman network connect pihole_network easyappointments
 
 start-easyappointments-db:
 	- podman run \
@@ -164,6 +176,9 @@ start-email:
 		-d \
 		--name email \
 		--network podman_network \
+		--dns 10.0.2.1 \
+		--dns 1.1.1.1 \
+		--dns 8.8.8.8 \
 		-e OVERRIDE_HOSTNAME=mail.${BASE_URL} \
 		-e TZ=UTC \
 		-e ENABLE_AMAVIS=0 \
@@ -200,6 +215,7 @@ start-email:
 		--cpus=${EMAIL_CPUS} \
 		--cgroup-parent=/podman-group.slice \
 		ghcr.io/docker-mailserver/docker-mailserver:15.1.0
+	- podman network connect pihole_network email
 
 start-redis:
 	- podman run \
@@ -222,3 +238,28 @@ start-memcached:
 		--cpus=${MEMCACHED_CPUS} \
 		--cgroup-parent=/podman-group.slice \
 		docker.io/memcached:1.6.47
+
+start-pihole:
+	- rm deployment/data/pihole/data/pihole-FTL.db*
+	- sysctl -w net.ipv4.ip_nonlocal_bind=1
+	- podman run \
+		-d \
+		--name pihole \
+		--network pihole_network \
+		--dns 10.0.2.1 \
+		--dns 1.1.1.1 \
+		--dns 8.8.8.8 \
+		-p 10.0.2.1:53:53/tcp \
+		-p 10.0.2.1:53:53/udp \
+		-p 127.0.0.1:53:53/tcp \
+		-p 127.0.0.1:53:53/udp \
+		-p 127.0.0.1:8080:80 \
+		-e TZ=UTC \
+		-e FTLCONF_webserver_api_password=${PIHOLE_ADMIN_PASSWORD} \
+		-v ./deployment/data/pihole/data:/etc/pihole \
+		--restart unless-stopped \
+		--memory=${PIHOLE_MEMORY} \
+		--cpus=${PIHOLE_CPUS} \
+		--shm-size=${PIHOLE_SHM_SIZE} \
+		--cgroup-parent=/podman-group.slice \
+		docker.io/pihole/pihole:2026.12.0
