@@ -219,4 +219,4 @@ start-litespeed:
 		--memory=${LITESPEED_MEMORY} \
 		--cpus=${LITESPEED_CPUS} \
 		--cgroup-parent=/podman-group.slice \
-		docker.io/litespeedtech/litespeed:6.3.7-lsphp85
+		litespeedtech/litespeed:6.3.7-lsphp85
