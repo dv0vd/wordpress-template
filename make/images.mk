@@ -1,5 +1,6 @@
 podman-build-images:
 	podman build \
+		--network=host \
 		-t dv0vd-wordpress:latest \
 		-f ./deployment/containers/php.containerfile \
 		.
