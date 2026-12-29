@@ -1,6 +1,6 @@
 podman-build-images:
 	podman build \
-		-t dv0vd-wordpress:1.0.0 \
+		-t dv0vd-wordpress:latest \
 		-f ./deployment/containers/php.containerfile \
 		.
 
@@ -18,7 +18,7 @@ endif
 	
 	$(MAKE) podman-build-images
 
-	podman save dv0vd-wordpress:1.0.0 > ./deployment/images/wordpress.tar
+	podman save dv0vd-wordpress:latest > ./deployment/images/wordpress.tar
 	podman save docker.io/mariadb:13.0.2 > ./deployment/images/mariadb.tar
 	podman save docker.io/nginx:1.31.9 > ./deployment/images/nginx.tar
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
