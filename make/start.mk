@@ -198,3 +198,14 @@ start-email:
 		--cpus=${EMAIL_CPUS} \
 		--cgroup-parent=/podman-group.slice \
 		ghcr.io/docker-mailserver/docker-mailserver:15.1.0
+
+start-redis:
+	- podman run \
+		-d \
+		--name redis \
+		--network podman_network \
+		--restart unless-stopped \
+		--memory=${REDIS_MEMORY} \
+		--cpus=${REDIS_CPUS} \
+		--cgroup-parent=/podman-group.slice \
+		docker.io/redis:8.6.10-alpine

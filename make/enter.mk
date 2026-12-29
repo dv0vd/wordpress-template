@@ -15,3 +15,6 @@ enter-easyappointments-db:
 
 enter-email:
 	podman exec -it email bash
+
+enter-redis:
+	podman exec -it redis bash

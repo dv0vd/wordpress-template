@@ -36,3 +36,6 @@ logs-easyappointments-db:
 
 logs-email:
 	podman logs -f email
+
+logs-redis:
+	podman logs -f redis

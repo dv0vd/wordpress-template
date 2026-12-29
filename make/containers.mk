@@ -1,5 +1,6 @@
 start:
 	- $(MAKE) start-db
+	- $(MAKE) start-redis
 	- $(MAKE) start-wordpress
 	- $(MAKE) start-nginx
 ifeq ($(BACKUP_ENABLED),true)
@@ -27,6 +28,7 @@ endif
 stop:
 	- $(MAKE) stop-nginx
 	- $(MAKE) stop-wordpress
+	- $(MAKE) stop-redis
 	- $(MAKE) stop-db
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) stop-easyappointments

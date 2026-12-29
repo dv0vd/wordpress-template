@@ -8,6 +8,7 @@ podman-pull-images:
 	podman pull docker.io/mariadb:13.0.2
 	podman pull docker.io/nginx:1.31.9
 	podman pull docker.io/certbot/certbot:v5.10.0
+	podman pull docker.io/redis:8.6.10-alpine
 ifeq ($(EA_ENABLED),true)
 	podman pull docker.io/alextselegidis/easyappointments:1.6.0
 endif
@@ -21,6 +22,7 @@ endif
 	podman save docker.io/mariadb:13.0.2 > ./deployment/images/mariadb.tar
 	podman save docker.io/nginx:1.31.9 > ./deployment/images/nginx.tar
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
+	podman save docker.io/redis:8.6.10-alpine > ./deployment/images/redis.tar
 ifeq ($(EA_ENABLED),true)
 	podman save docker.io/alextselegidis/easyappointments:1.6.0 > ./deployment/images/easyappointments.tar
 endif
@@ -33,6 +35,7 @@ podman-load-images:
 	podman load < ./deployment/images/mariadb.tar
 	podman load < ./deployment/images/nginx.tar
 	podman load < ./deployment/images/certbot.tar
+	podman load < ./deployment/images/redis.tar
 ifeq ($(EA_ENABLED),true)
 	podman load < ./deployment/images/easyappointments.tar
 endif

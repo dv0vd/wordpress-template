@@ -25,3 +25,7 @@ stop-easyappointments-db:
 stop-email:
 	- podman stop email
 	- podman rm email
+
+stop-redis:
+	- podman stop redis
+	- podman rm redis
