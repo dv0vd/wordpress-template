@@ -1,5 +1,6 @@
 start:
 	- $(MAKE) start-db
+	- $(MAKE) start-memcached
 	- $(MAKE) start-wordpress
 	- $(MAKE) start-nginx
 ifeq ($(BACKUP_ENABLED),true)
@@ -27,6 +28,7 @@ endif
 stop:
 	- $(MAKE) stop-nginx
 	- $(MAKE) stop-wordpress
+	- $(MAKE) stop-memcached
 	- $(MAKE) stop-db
 ifeq ($(EA_ENABLED),true)
 	- $(MAKE) stop-easyappointments
