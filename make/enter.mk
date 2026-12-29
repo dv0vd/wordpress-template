@@ -18,6 +18,3 @@ enter-email:
 
 enter-redis:
 	podman exec -it redis bash
-
-enter-litespeed:
-	podman exec -it litespeed bash

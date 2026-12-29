@@ -209,14 +209,3 @@ start-redis:
 		--cpus=${REDIS_CPUS} \
 		--cgroup-parent=/podman-group.slice \
 		docker.io/redis:8.6.10-alpine
-
-start-litespeed:
-	- podman run \
-		-d \
-		--name litespeed \
-		--network podman_network \
-		--restart unless-stopped \
-		--memory=${LITESPEED_MEMORY} \
-		--cpus=${LITESPEED_CPUS} \
-		--cgroup-parent=/podman-group.slice \
-		litespeedtech/litespeed:6.3.7-lsphp85

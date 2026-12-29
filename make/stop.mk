@@ -29,7 +29,3 @@ stop-email:
 stop-redis:
 	- podman stop redis
 	- podman rm redis
-
-stop-litespeed:
-	- podman stop litespeed
-	- podman rm litespeed
