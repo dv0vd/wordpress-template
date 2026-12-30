@@ -4,6 +4,7 @@ podman-build-images:
 		-t dv0vd-wordpress:latest \
 		-f ./deployment/containers/php.containerfile \
 		.
+	podman save dv0vd-wordpress:latest > ./deployment/images/wordpress.tar
 
 podman-pull-images:
 	podman pull docker.io/mariadb:13.0.2
@@ -20,8 +21,7 @@ ifeq ($(EMAIL_ENABLED),true)
 endif
 	
 	$(MAKE) podman-build-images
-
-	podman save dv0vd-wordpress:latest > ./deployment/images/wordpress.tar
+	
 	podman save docker.io/mariadb:13.0.2 > ./deployment/images/mariadb.tar
 	podman save docker.io/nginx:1.31.9 > ./deployment/images/nginx.tar
 	podman save docker.io/certbot/certbot:v5.10.0 > ./deployment/images/certbot.tar
